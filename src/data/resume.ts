@@ -184,7 +184,7 @@ export const experience: ExperienceItem[] = [
     org: "Omnyrex",
     url: "https://omnyrex.com",
     location: "Remote",
-    period: "[Start date] – Present",
+    period: "2025 – Present",
     summary:
       "Technology company building interconnected digital infrastructure across communication, commerce, AI and robotics — designed so products operate within a shared ecosystem rather than as isolated apps.",
     highlights: [
@@ -254,7 +254,7 @@ export const projects: Project[] = [
     ],
     stack: ["Node.js", "Firestore", "Kotlin", "Jetpack Compose", "Paystack", "OPay"],
     links: [
-      { label: "Google Play", href: "[Play Store URL]", placeholder: true },
+      { label: "Google Play", href: "https://play.google.com/store/apps/details?id=mobi.diaspora.app&pcampaignid=web_share", placeholder: true },
     ],
   },
   {
@@ -267,7 +267,7 @@ export const projects: Project[] = [
       "[Notable technical decision or challenge solved.]",
     ],
     stack: ["Kotlin", "Android"],
-    links: [{ label: "Google Play", href: "[Play Store URL]", placeholder: true }],
+    links: [{ label: "Google Play", href: "https://play.google.com/store/apps/details?id=mobi.diaspora.app&pcampaignid=web_share", placeholder: true }],
   },
   {
     name: "C++ Key-Value Storage Engine",
