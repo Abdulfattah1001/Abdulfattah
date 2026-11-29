@@ -1,0 +1,171 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   Design tokens
+   Dark-first. Light mode is an elegant alternative, not an
+   afterthought. Colors are raw "R G B" triples so Tailwind's
+   <alpha-value> mechanism works.
+   ============================================================ */
+
+:root {
+  /* Dark (default) */
+  --canvas: 9 9 11; /* deep near-black */
+  --surface: 17 18 22;
+  --surface-2: 24 25 30;
+  --line: 42 44 52;
+  --ink: 237 238 242;
+  --ink-muted: 160 165 174;
+  --ink-faint: 110 114 124;
+  --accent: 110 168 254; /* restrained cool blue */
+  --accent-soft: 38 52 82;
+}
+
+:root.light {
+  --canvas: 250 250 249;
+  --surface: 255 255 255;
+  --surface-2: 244 244 245;
+  --line: 224 224 228;
+  --ink: 24 25 28;
+  --ink-muted: 82 86 94;
+  --ink-faint: 130 134 142;
+  --accent: 37 99 235;
+  --accent-soft: 219 231 254;
+}
+
+* {
+  border-color: rgb(var(--line));
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+body {
+  background-color: rgb(var(--canvas));
+  color: rgb(var(--ink));
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background-color: rgb(var(--accent) / 0.25);
+}
+
+/* Focus visibility for keyboard users */
+:focus-visible {
+  outline: 2px solid rgb(var(--accent));
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* Thin, restrained scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: rgb(var(--line));
+  border-radius: 999px;
+  border: 2px solid rgb(var(--canvas));
+}
+
+/* ============================================================
+   Reusable utility layers
+   ============================================================ */
+@layer components {
+  .section-label {
+    @apply font-mono text-xs uppercase tracking-[0.2em] text-ink-faint;
+  }
+  .hairline {
+    @apply h-px w-full bg-line;
+  }
+  .card {
+    @apply rounded-xl border border-line bg-surface/60 backdrop-blur-sm;
+  }
+  .chip {
+    @apply inline-flex items-center rounded-md border border-line bg-surface-2/70 px-2.5 py-1 font-mono text-[0.72rem] text-ink-muted;
+  }
+}
+
+/* ============================================================
+   Print / PDF styles
+   Goal: a clean, single-column, ATS-friendly document when the
+   page is printed or exported to PDF from the browser.
+   ============================================================ */
+@media print {
+  :root {
+    --canvas: 255 255 255;
+    --surface: 255 255 255;
+    --surface-2: 255 255 255;
+    --line: 210 210 214;
+    --ink: 17 17 17;
+    --ink-muted: 60 60 64;
+    --ink-faint: 90 90 96;
+    --accent: 20 40 90;
+    --accent-soft: 235 238 245;
+  }
+
+  html,
+  body {
+    background: #fff !important;
+    color: #000 !important;
+  }
+
+  /* Hide interactive chrome */
+  .no-print {
+    display: none !important;
+  }
+
+  .print-reset {
+    all: revert;
+  }
+
+  a {
+    text-decoration: none !important;
+    color: #11295a !important;
+  }
+
+  .card {
+    border: 1px solid #d2d2d6 !important;
+    background: #fff !important;
+    backdrop-filter: none !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  section {
+    break-inside: avoid-page;
+  }
+
+  h1,
+  h2,
+  h3 {
+    break-after: avoid;
+  }
+
+  main {
+    max-width: 100% !important;
+    padding: 0 !important;
+  }
+
+  @page {
+    margin: 14mm 14mm;
+  }
+}
