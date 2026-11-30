@@ -204,7 +204,7 @@ export const experience: ExperienceItem[] = [
     summary:
       "Remote internship on the DevOps track.",
     highlights: [
-      "Completed the DevOps track of the HNG Internship. [Add specific tooling and deliverables — e.g. CI/CD, containers, cloud provider — when you want them listed.]",
+      "Completed the DevOps track of the HNG Internship. CI/CD, containers, Github Actions",
     ],
   },
 ];
@@ -261,10 +261,10 @@ export const projects: Project[] = [
     name: "Diaspora",
     tagline: "Published Android application",
     description:
-      "A published Android application available on the Google Play Store. [Add a one- to two-sentence description of what Diaspora does and the engineering behind it so this card reads as strongly as the others.]",
+      "A published Android application available on the Google Play Store. Diaspora is a Social media platform, that allows migrants outside the africa continent to connect  and associate",
     highlights: [
-      "[Key engineering highlight — e.g. architecture, real-time features, or integrations.]",
-      "[Notable technical decision or challenge solved.]",
+      "Architect a real-time communication between the users",
+      "",
     ],
     stack: ["Kotlin", "Android"],
     links: [{ label: "Google Play", href: "https://play.google.com/store/apps/details?id=mobi.diaspora.app&pcampaignid=web_share", placeholder: true }],
